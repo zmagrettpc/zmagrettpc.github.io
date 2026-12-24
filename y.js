@@ -70,7 +70,7 @@ async function yenile(){
 }
 addEventListener('online',yenile);
 document.addEventListener('visibilitychange',()=>{if(document.hidden){gizlendi=Date.now();return}
-  if(bekleyen&&app&&app.durum().mod==='duvar'&&!app.durum().mesgul&&Date.now()-gizlendi>6e4){location.reload();return}yenile()});
+  if(bekleyen&&app&&app.durum().mod==='duvar'&&!app.durum().mesgul&&Date.now()-gizlendi>1500){location.reload();return}yenile()});
 setInterval(yenile,6*36e5);
 
 /* ---- ilk kurulum ---- */
