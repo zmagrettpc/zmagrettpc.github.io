@@ -55,7 +55,7 @@ async function guvenliBaslat(){
 
 /* ---- kendiliğinden yenilenme: her açılışta, ekrana her dönüşte, internet gelince ---- */
 async function yenile(){
-  if(yenileniyor||!app)return;yenileniyor=true;
+  if(yenileniyor||!app||navigator.onLine===false)return;yenileniyor=true;   /* internet yokken sunucuya bakılmaz: iPad uyarı penceresi açıyordu */
   try{
     const l=await listeAl();
     if(l.n>(kurulu.n||0)&&l.s===kurulu.s&&!(kurulu.kotu||[]).includes(l.k)){
@@ -93,7 +93,7 @@ let istem=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ist
 $('kur').onclick=async()=>{if(istem){istem.prompt();await istem.userChoice;istem=null;$('kur').hidden=true}};
 $('burada').onclick=()=>goster('k2');
 (async()=>{
-  if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(e=>console.error(e));
+  if('serviceWorker'in navigator&&!(navigator.onLine===false&&navigator.serviceWorker.controller))navigator.serviceWorker.register('sw.js').catch(e=>console.error(e));
   try{[anahtar,kurulu]=await Promise.all([ambar(s=>s.get('anahtar')),kuruluOku()])}catch(e){console.error(e)}
   if(anahtar&&kurulu){await guvenliBaslat();return}
   const tek=matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches||navigator.standalone;
