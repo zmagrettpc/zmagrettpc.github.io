@@ -1,0 +1,30 @@
+name: t
+on: {push: {branches: [dene]}}
+permissions: {contents: write}
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy: {fail-fast: false, matrix: {api: [33, 35]}}
+    steps:
+      - uses: actions/checkout@v4
+      - name: kvm
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          pip install websocket-client
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          ram-size: 4096M
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -no-snapshot
+          script: python3 t.py ${{ matrix.api }}
+      - name: kaydet
+        if: always()
+        run: |
+          git config user.name t; git config user.email t@users.noreply.github.com
+          git add -A sonuc && git commit -qm "sonuc ${{ matrix.api }}" || exit 0
+          for i in 1 2 3 4 5; do git pull -q --rebase origin dene && git push -q origin HEAD:dene && break; sleep 5; done

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<title>Takvim</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="s180.png"><link rel="icon" href="s192.png">
+<meta name="theme-color" content="#17140f"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Takvim">
+<style>
+html,body{margin:0;height:100%;background:#17140f;color:#e9dfc9;font-family:Georgia,"Times New Roman",serif}
+#k{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box}
+#k section{max-width:430px;width:100%;text-align:center;font-size:19px;line-height:1.5}
+#k h1{font-size:27px;margin:0 0 14px}#k p{margin:0 0 16px}
+#k input{box-sizing:border-box;width:100%;font:700 23px/1 ui-monospace,Menlo,monospace;letter-spacing:.06em;text-align:center;padding:15px 8px;margin:0 0 14px;border:2px solid #7a6c50;background:#efe6d1;color:#2b2218;border-radius:0}
+#k button{font:700 19px Georgia,serif;min-height:52px;padding:0 26px;border:0;background:#e9dfc9;color:#2b2218;cursor:pointer}
+#k button.sade{background:none;color:#c9b98f;text-decoration:underline;font-weight:400;font-size:17px}
+#k .uyari{color:#f0b89a;min-height:1.5em}[hidden]{display:none!important}
+</style></head><body>
+<div id="k" hidden><section>
+<div id="k1" hidden><h1>Takvimi ana ekrana ekle</h1><p id="nasil"></p><button id="kur" hidden>Ana ekrana ekle</button><p><button class="sade" id="burada">Burada aç</button></p></div>
+<div id="k2" hidden><h1>Kurulum kodu</h1><p>Bu kod yalnız bir kez istenir.</p><input id="kod" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" aria-label="Kurulum kodu"><button id="tamam">Aç</button></div>
+<div id="k3" hidden><h1>Yapraklar iniyor</h1></div>
+<p class="uyari" id="uyari" aria-live="polite"></p><button id="yeniden" hidden>Yeniden dene</button>
+</section></div>
+<script src="y.js"></script>
+</body></html>
