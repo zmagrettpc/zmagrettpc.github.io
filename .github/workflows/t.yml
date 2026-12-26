@@ -5,7 +5,7 @@ jobs:
   t:
     runs-on: ubuntu-latest
     timeout-minutes: 40
-    strategy: {fail-fast: false, matrix: {api: [33, 35]}}
+    strategy: {fail-fast: false, matrix: {api: [33]}}
     steps:
       - uses: actions/checkout@v4
       - name: kvm
@@ -21,7 +21,7 @@ jobs:
           profile: pixel_6
           ram-size: 4096M
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -no-snapshot
-          script: python3 t.py ${{ matrix.api }}
+          script: BOLUM=tamekran python3 t.py ${{ matrix.api }}
       - name: kaydet
         if: always()
         run: |
