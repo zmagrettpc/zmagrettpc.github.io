@@ -1,0 +1,42 @@
+Android 15 Chrome versionName=124.0.6367.219 saat Sat Dec 26 06:37:42 +03 2026
+1. Tarayicida acilis ve dokunma
+  tamam  ilk ekran 
+   pencere 360 675 3 Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36
+  tamam  kod kabul edildi, takvim acildi 
+  SORUN  tarayici yarida kaldi: Traceback (most recent call last):
+  File "/home/runner/work/zmagrettpc.github.io/zmagrettpc.github.io/t.py", line 66, in bolum
+    try:f()
+        ~^^
+  File "/home/runner/work/zmagrettpc.github.io/zmagrettpc.github.io/t.py", line 74, in tarayici
+    m=olc(g);yaz('   olcu',m);b=g.ev(D);yaz('   bugun',b)
+  File "/home/runner/work/zmagrettpc.github.io/zmagrettpc.github.io/t.py", line 42, in olc
+    adb('input tap 1000 1900');time.sleep(1);p=g.ev('window.__p');o=g.ev('devicePixelRatio');return 1000-p[0]*o,1900-p[1]*o,o
+                                                                                                         ~^^^
+TypeError: 'NoneType' object is not subscriptable
+
+4. Ana ekrana kurulum (yayindaki sahte deneme)
+   kur dugmesi cikti: False | Sağ üstteki üç noktaya, sonra “Ana ekrana ekle”ye dokun.
+   menu None
+   onay None
+   ikinci onay None
+   kurulan paket 
+   simge None
+   on planda mCurrentFocus=Window{30c14f3 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+  mFocusedApp=ActivityRecord{4dc41d7 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+   kip false false 360 675
+  SORUN  uygulama gibi, adres cubugu olmadan acildi 
+  SORUN  kod ekrani geldi 
+5. Yapraklar tam ekranda (yerel sahte paket)
+   kur dugmesi cikti: False | Sağ üstteki üç noktaya, sonra “Ana ekrana ekle”ye dokun.
+   menu Install app
+   onay Install
+   ikinci onay Add to home screen
+   kurulan paket 
+   simge Takvim
+   on planda mCurrentFocus=Window{9846458 u0 ImmersiveModeConfirmation}
+  mFocusedApp=ActivityRecord{88ad87f u0 com.android.chrome/org.chromium.chrome.browser.webapps.WebappActivity t13}
+   kip true false 360 755
+  tamam  takvim acildi 
+   olcu (-3.0517578125e-05, 136, 3) [360,755,{"x":10.0625,"y":0,"width":339.8740234375,"height":755,"top":0,"right":349.9365234375,"bottom":755,"left":10.0625}]
+  SORUN  tam ekranda geri tusu 
+SONUC 3 / 7
