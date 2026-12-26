@@ -51,17 +51,26 @@ def dugme(*ad):   # ekrandaki sistem dugmesini adiyla bulup dokunur
         adb('uiautomator dump /sdcard/u.xml');x=adb('cat /sdcard/u.xml')
         for a in ad:
             m=re.search(r'<node[^>]*(?:text|content-desc)="'+a+r'"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',x)
-            if m:v=list(map(int,m.groups()));adb('input tap %d %d'%((v[0]+v[2])//2,(v[1]+v[3])//2));return a
+            if m:v=list(map(int,m.groups()));adb('input tap %d %d'%((v[0]+v[2])//2,(v[1]+v[3])//2));return x[m.start():].split('text="')[1].split('"')[0] or a
         time.sleep(2)
-    return None
+    yaz('   bulunamadi; ekrandakiler:',re.findall(r'text="([^"]{2,40})"',x)[:20]);return None
+def kimlik(i):
+    for _ in range(8):
+        adb('uiautomator dump /sdcard/u.xml');m=re.search(r'resource-id="[^"]*'+i+r'"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',adb('cat /sdcard/u.xml'))
+        if m:v=list(map(int,m.groups()));adb('input tap %d %d'%((v[0]+v[2])//2,(v[1]+v[3])//2));return i
+        time.sleep(2)
 def yuzey():return adb("dumpsys window | grep -E 'mCurrentFocus|mFocusedApp' | head -2")
 def hazirla():
     sh('root');time.sleep(3);sh('wait-for-device')
-    adb('wm size 1080x2400');adb('wm density 480');adb('setprop persist.sys.timezone Europe/Istanbul');adb('settings put system screen_off_timeout 1800000')
+    adb('settings put global hide_error_dialogs 1');adb('setprop persist.sys.locale tr-TR');adb('stop');time.sleep(3);adb('start');time.sleep(8)
+    for _ in range(60):
+        if adb('getprop sys.boot_completed')=='1' and 'package:' in adb('pm list packages android'):break
+        time.sleep(2)
+    time.sleep(35);sh('root');time.sleep(2);adb('input keyevent 82');adb('wm size 1080x2400');adb('wm density 480');adb('setprop persist.sys.timezone Europe/Istanbul');adb('settings put system screen_off_timeout 1800000')
     adb("cmd overlay enable com.android.internal.display.cutout.emulation.hole")
     adb("echo 'chrome --disable-fre --no-default-browser-check --no-first-run' > /data/local/tmp/chrome-command-line");adb('am set-debug-app --persistent com.android.chrome')
     adb('pm grant com.android.chrome android.permission.POST_NOTIFICATIONS')
-    yaz('Android',adb('getprop ro.build.version.release'),'Chrome',adb('dumpsys package com.android.chrome | grep versionName | head -1').strip(),'saat',adb('date'))
+    yaz('dil',adb('getprop persist.sys.locale'));yaz('Android',adb('getprop ro.build.version.release'),'Chrome',adb('dumpsys package com.android.chrome | grep versionName | head -1').strip(),'saat',adb('date'))
 def bolum(f):
     try:f()
     except Exception:S.append(False);yaz('  SORUN ',f.__name__,'yarida kaldi:',traceback.format_exc()[-700:]);foto('hata_'+f.__name__)
@@ -86,21 +95,25 @@ def tarayici():
     sakin(g);time.sleep(1.5);sakin(g);ok('hizli dokunuslar bozmaz',g.ev(D)['mod'] in('duvar','arka') and g.ev(D)['ust']==b['bugun'],g.ev(D)['mod'])
     if g.ev(D)['mod']=='arka':adb('input keyevent 4');sakin(g)
     u=g.ev(D)['ust']
-    yaz('2. Internetsiz');srv.kill();sh('reverse','--remove-all');adb('svc wifi disable');adb('svc data disable');time.sleep(3);adb('am force-stop com.android.chrome');time.sleep(2)
+    adb('input keyevent 3');time.sleep(3);adb('am force-stop com.android.chrome');time.sleep(2);ac('http://localhost:8080/');g=Sekme('localhost:8080')
+    ok('gunluk kullanim: ana ekrana donup kapatinca yerini hatirlar',g.bek('!!(window.KABUK&&window.KABUK.app)&&document.getElementById("k").hidden',40) and g.ev(D)['ust']==u,g.ev(D)['ust'])
+    yaz('2. Internetsiz');srv.kill();sh('reverse','--remove-all');adb('svc wifi disable');adb('svc data disable');time.sleep(3);adb('input keyevent 3');time.sleep(2);adb('am force-stop com.android.chrome');time.sleep(2)
     ac('http://localhost:8080/');g=Sekme('localhost:8080');ok('internetsiz ve sunucusuz acildi, yerini hatirladi',g.bek('!!(window.KABUK&&window.KABUK.app)&&document.getElementById("k").hidden',40) and g.ev(D)['ust']==u);time.sleep(1);foto('08_internetsiz')
     yaz('3. Gun degisimi');adb('settings put global auto_time 0');adb('date 122723592026.40');time.sleep(2);yaz('   saat',adb('date'),'bugun',g.ev(D)['bugun'])
     n=g.ev(D)['bugun'];ok('gece yarisindan once',n==7);time.sleep(55);ok('gece yarisi gun ilerledi',g.ev(D)['bugun']==n+1,g.ev(D)['bugun'])
     m=olc(g)
-    for _ in range(3):cek(g,m)
+    for _ in range(9):
+        if g.ev(D)['ust']<n+1:cek(g,m)
     ok('yeni gunun yapragina gecildi',g.ev(D)['ust']==n+1,g.ev(D)['ust']);foto('09_yenigun')
+    g.ev('window.KABUK.app.kur({ust:1})');time.sleep(1);g.ev('window.KABUK.app.kur({ust:2})');cek(g,m);w=g.ev(D)['ust'];adb('am force-stop com.android.chrome');time.sleep(2);ac('http://localhost:8080/');g=Sekme('localhost:8080');g.bek('!!(window.KABUK&&window.KABUK.app)&&document.getElementById("k").hidden',40);v=g.ev(D)['ust'];ok('sert kapatma: yirttiktan hemen sonra kapatilinca hatirlar',v==w,(w,v))
     adb('settings put global auto_time 1');adb('svc wifi enable');adb('svc data enable');time.sleep(12)
 def kurulum(u,ad,ara):
     adb('am force-stop com.android.chrome');ac(u);g=Sekme(ara);g.bek('!!document.getElementById("k1")');ip=g.bek('!document.getElementById("kur").hidden',25);yaz('   kur dugmesi cikti:',ip,'|',g.ev('document.getElementById("nasil").textContent'));foto(ad+'1')
     if ip:
         m=olc(g);r=g.ev('(()=>{const r=document.getElementById("kur").getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]})()');adb('input tap %d %d'%(m[0]+r[0]*m[2],m[1]+r[1]*m[2]))
-    else:dugme('More options','Customize and control Google Chrome.*?');time.sleep(1);foto(ad+'menu');yaz('   menu',dugme('Install app','Add to Home screen'))
-    time.sleep(3);foto(ad+'2');yaz('   onay',dugme('Install','Add','Create shortcut'));time.sleep(3);foto(ad+'2b')
-    x=dugme('Add to home screen','Add automatically','Add') if not adb('pm list packages | grep webapk') else '-';yaz('   ikinci onay',x)
+    else:kimlik('menu_button');time.sleep(1);foto(ad+'menu');yaz('   menu',dugme('Uygulamay[^"]* y[^"]*kle','Ana ekrana ekle','Install app'))
+    time.sleep(3);foto(ad+'2');yaz('   onay',dugme('Y[^"]?kle','Ekle','Install'));time.sleep(3);foto(ad+'2b')
+    x=dugme('Ana ekrana ekle','Otomatik[^"]*','Ekle','Add to home screen') if not adb('pm list packages | grep webapk') else '-';yaz('   ikinci onay',x)
     for _ in range(12):
         w=adb('pm list packages | grep webapk')
         if w:break
@@ -108,7 +121,7 @@ def kurulum(u,ad,ara):
     yaz('   kurulan paket',w);adb('input keyevent 3');time.sleep(3);foto(ad+'3_anaekran')
     if w:adb('monkey -p %s -c android.intent.category.LAUNCHER 1'%w.split(':')[1].split()[0])
     else:yaz('   simge',dugme('Takvim'))
-    time.sleep(7);foto(ad+'4_acildi');yaz('   on planda',yuzey());return w
+    time.sleep(7);foto(ad+'4_acildi');yaz('   tam ekran uyarisi',dugme('Anlad[^"]*','Tamam','Got it'));time.sleep(2);foto(ad+'5_uyarisiz');yaz('   on planda',yuzey());return w
 def canli():
     yaz('4. Ana ekrana kurulum (yayindaki sahte deneme)');kurulum('https://zmagrettpc.github.io/','20_','zmagrettpc');g=Sekme('zmagrettpc');k=g.ev('[matchMedia("(display-mode:fullscreen)").matches,matchMedia("(display-mode:standalone)").matches,innerWidth,innerHeight].join(" ")');yaz('   kip',k)
     ok('uygulama gibi, adres cubugu olmadan acildi',k.startswith('true') or ' true ' in k);ok('kod ekrani geldi',g.ev('!document.getElementById("k2").hidden'))
