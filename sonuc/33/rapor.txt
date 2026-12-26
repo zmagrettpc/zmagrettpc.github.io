@@ -1,0 +1,18 @@
+dil tr-TR
+Android 13 Chrome versionName=109.0.5414.123 saat Sat Dec 26 07:11:47 +03 2026
+5. Yapraklar tam ekranda (yerel sahte paket)
+   kur dugmesi cikti: False | Sağ üstteki üç noktaya, sonra “Ana ekrana ekle”ye dokun.
+   menu Uygulamayı yükle
+   onay Yükle
+   ikinci onay Ana ekrana ekle
+   kurulan paket 
+   simge Takvim
+   tam ekran uyarisi Anladım
+   on planda mCurrentFocus=Window{ac51de5 u0 com.android.chrome/org.chromium.chrome.browser.webapps.WebappActivity}
+  mFocusedApp=ActivityRecord{45bdd7b u0 com.android.chrome/org.chromium.chrome.browser.webapps.WebappActivity} t11}
+   kip true false 360 800
+  tamam  takvim acildi 
+  tamam  tam ekranda dokununca arka yuz arka
+   olcu (-3.0517578125e-05, -0.0001220703125, 3) [360,800,{"x":0,"y":0.1458333432674408,"width":360,"height":799.7080078125,"top":0.1458333432674408,"right":360,"bottom":799.8538411557674,"left":0}]
+  tamam  tam ekranda geri tusu 
+SONUC 3 / 3
